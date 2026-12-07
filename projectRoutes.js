@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { createProject, myProjects, getProject, updateProjectStatus } from "../controllers/projectController.js";
+import { protect } from "../middleware/authMiddleware.js";
+import { allowRoles } from "../middleware/roleMiddleware.js";
+const router = Router();
+router.use(protect);
+router.post("/", allowRoles("customer", "admin"), createProject);
+router.get("/my", myProjects);
+router.get("/:id", getProject);
+router.patch("/:id/status", allowRoles("admin"), updateProjectStatus);
+export default router;
