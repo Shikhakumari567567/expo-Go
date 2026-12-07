@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { createTask, listTasks, updateTask } from "../controllers/taskController.js";
+import { protect } from "../middleware/authMiddleware.js";
+import { allowRoles } from "../middleware/roleMiddleware.js";
+const router = Router();
+router.use(protect);
+router.post("/", allowRoles("admin"), createTask);
+router.get("/:projectId", listTasks);
+router.patch("/:id", allowRoles("admin", "developer"), updateTask);
+export default router;
