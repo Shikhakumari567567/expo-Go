@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "WebAgency Pro",
+    "slug": "webagency-pro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.webagencypro.app"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
